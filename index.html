@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для тебе ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+        }
+
+        .hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 25px;
+            animation: floatUp linear forwards;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 0.8;
+            }
+
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .card {
+            position: relative;
+            z-index: 2;
+            width: min(90%, 430px);
+            padding: 40px 25px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+        }
+
+        .emoji {
+            font-size: 70px;
+            margin-bottom: 15px;
+            animation: heartbeat 1.4s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .date {
+            font-size: 17px;
+            font-weight: bold;
+            margin: 20px 0 30px;
+        }
+
+        .buttons {
+            position: relative;
+            min-height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        button {
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        #yes {
+            background: #fff;
+            color: #ff4f81;
+        }
+
+        #yes:hover {
+            transform: scale(1.08);
+        }
+
+        #no {
+            background: rgba(0, 0, 0, 0.25);
+            color: white;
+            position: relative;
+        }
+
+        .success {
+            display: none;
+            animation: appear 0.8s ease;
+        }
+
+        .success h2 {
+            font-size: 34px;
+            margin-bottom: 20px;
+        }
+
+        .success p {
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        .big-heart {
+            font-size: 90px;
+            margin-bottom: 15px;
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .small {
+            margin-top: 20px;
+            font-size: 13px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hearts" id="hearts"></div>
+
+    <div class="card" id="question">
+
+        <div class="emoji">💌</div>
+
+        <h1>У мене є до тебе питання...</h1>
+
+        <p class="message">
+            Я дуже хочу провести з тобою час ❤️
+        </p>
+
+        <p class="message">
+            Тому хочу запросити тебе на побачення.
+        </p>
+
+        <div class="date">
+            📅 17 грудня — 20 січня
+        </div>
+
+        <p class="message">
+            Підеш зі мною? 🥺❤️
+        </p>
+
+        <div class="buttons">
+            <button id="yes">Так ❤️</button>
+            <button id="no">Ні 😈</button>
+        </div>
+
+        <div class="small">
+            Обережно... кнопка «Ні» трохи сором'язлива 😏
+        </div>
+
+    </div>
+
+
+    <div class="card success" id="success">
+
+        <div class="big-heart">❤️</div>
+
+        <h2>Я знав! 🥰</h2>
+
+        <p>
+            Я тебе дуже сильно кохаю ❤️
+        </p>
+
+        <p>
+            Чекаю на нашу зустріч, моя принцесо 👑💕
+        </p>
+
+    </div>
+
+
+    <script>
+
+        const yesButton = document.getElementById("yes");
+        const noButton = document.getElementById("no");
+        const question = document.getElementById("question");
+        const success = document.getElementById("success");
+
+        // Dugme "NE" beži kada pokušavaš da ga pritisneš
+        function moveNoButton() {
+
+            const maxX = window.innerWidth - noButton.offsetWidth - 20;
+            const maxY = window.innerHeight - noButton.offsetHeight - 20;
+
+            const x = Math.max(10, Math.random() * maxX);
+            const y = Math.max(10, Math.random() * maxY);
+
+            noButton.style.position = "fixed";
+            noButton.style.left = x + "px";
+            noButton.style.top = y + "px";
+        }
+
+        noButton.addEventListener("mouseenter", moveNoButton);
+        noButton.addEventListener("touchstart", function(event) {
+            event.preventDefault();
+            moveNoButton();
+        });
+
+        noButton.addEventListener("click", moveNoButton);
+
+        // Kada klikne DA
+        yesButton.addEventListener("click", function() {
+
+            question.style.display = "none";
+            success.style.display = "block";
+
+            createHearts();
+
+        });
+
+
+        // Pravimo srca koja lete po ekranu
+        function createHeart() {
+
+            const heart = document.createElement("div");
+
+            heart.classList.add("heart");
+
+            const hearts = ["❤️", "💕", "💗", "💖", "💘", "💝"];
+
+            heart.innerHTML =
+                hearts[Math.floor(Math.random() * hearts.length)];
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (15 + Math.random() * 30) + "px";
+
+            heart.style.animationDuration =
+                (4 + Math.random() * 5) + "s";
+
+            document.getElementById("hearts").appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 9000);
+        }
+
+        function createHearts() {
+
+            for (let i = 0; i < 35; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+
+            setInterval(createHeart, 300);
+        }
+
+        // Početna srca u pozadini
+        setInterval(createHeart, 700);
+
+    </script>
+
+</body>
+</html>
